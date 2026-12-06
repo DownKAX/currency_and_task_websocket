@@ -1,6 +1,7 @@
 import msgpack
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi import APIRouter, Depends, Response, HTTPException, Request, Form
+from starlette.requests import HTTPConnection
 
 from app.api.auth.dependencies import user_service, useragent_dep
 from app.api.auth.exceptions import TokenExpiredException
@@ -21,7 +22,6 @@ async def register(service: user_service, credentials: UserRegistrationForm = Fo
     user_data = User(username=credentials.username, password=hashed_password, register_date=datetime.now())
     return await service.add_user(user=user_data)
 
-
 @auth.post('/login')
 async def login(response: Response, request: Request, service: user_service, credentials: OAuth2PasswordRequestForm = Depends()):
     userdata: [dict | None] = await service.get_by_username(username=credentials.username)
@@ -33,9 +33,10 @@ async def login(response: Response, request: Request, service: user_service, cre
     useragent = await get_useragent(request)
     tokens = await stamp_tokens(response, userdata, useragent)
     await set_tokens(response, tokens)
+    return {'message': 'Успешный вход'}
 
 @auth.post('/check_token')
-async def check_token(response: Response, request: Request, user_agent: useragent_dep):
+async def check_token(response: Response, request: HTTPConnection, user_agent: useragent_dep):
     tokens: Tokens = await get_tokens(request)
     try:
         payload = await user_data_from_token(tokens.access_token)
@@ -46,7 +47,6 @@ async def check_token(response: Response, request: Request, user_agent: useragen
 
 @auth.post('/update_tokens')
 async def update_tokens(response: Response, request: Request, user_agent: useragent_dep):
-    print('UPDATING TOKENS')
     tokens = await get_tokens(request)
     session_from_redis: Session = await get_session_token(tokens.refresh_token)
     if session_from_redis:

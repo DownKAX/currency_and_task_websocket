@@ -2,6 +2,8 @@ import os
 
 import msgpack
 from dotenv import load_dotenv
+from starlette.requests import HTTPConnection
+
 path = dotenv_path=os.path.join(os.getcwd(), '.env')
 load_dotenv(dotenv_path=path)
 from datetime import datetime, UTC, timedelta
@@ -49,7 +51,7 @@ async def create_session(useragent, userdata) -> SessionForRedis:
     session = Session(userdata=userdata, useragent=useragent)
     return SessionForRedis(refresh_token=refresh_token, session=session)
 
-async def get_useragent(request: Request):
+async def get_useragent(request: HTTPConnection):
     useragent: str = request.headers.get('User-Agent')
     return useragent
 
