@@ -40,7 +40,7 @@ pip install -r requirements.txt
 
 
 5. Применить миграции к БД
-```
+```bash
 alembic upgrade head
 ```
 6. Для возможности запуска тестов стоит запустить скрипт `init_test.db.py`, который создаст тестовую БД
@@ -53,8 +53,8 @@ uvicorn main:app --reload
 
 # Запуск через Docker compose
 1. Собрать приложение с помощью
-```text
-docker built -t "web_socket_tasks:latest" .
+```bash
+docker build -t "web_socket_tasks:latest" .
 ```
 2. Запустить docker-compose
 ```bash
