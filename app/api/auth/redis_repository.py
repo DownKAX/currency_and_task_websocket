@@ -7,7 +7,7 @@ async def add_session(userdata, refresh_token, session: Session):
     await r.hset(userdata, refresh_token, packb(session.model_dump()))
     await r.hset('refresh_tokens', refresh_token, userdata)
 
-async def get_session(refresh_token: str) -> Session:
+async def get_session_token(refresh_token: str) -> Session:
     r = await get_redis()
     userdata = await r.hget('refresh_tokens', refresh_token)
     if userdata:

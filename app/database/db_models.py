@@ -2,7 +2,6 @@ from sqlalchemy import Column, ForeignKey
 import sqlalchemy
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime, date
-from app.database.db import engine
 
 Base = sqlalchemy.orm.declarative_base()
 

@@ -26,7 +26,7 @@ config.set_section_option(section, "DB_PORT", settings.DB_PORT)
 config.set_section_option(section, "DB_USER", settings.POSTGRES_USER)
 config.set_section_option(section, "DB_NAME", settings.POSTGRES_DB)
 config.set_section_option(section, "DB_PASS", settings.POSTGRES_PASSWORD)
-
+config.set_section_option(section, "DB_NAME_TEST", settings.POSTGRES_DB_TEST)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

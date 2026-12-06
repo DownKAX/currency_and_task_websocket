@@ -1,7 +1,6 @@
 import pytest
 from httpx import AsyncClient, ASGITransport
 import pytest_asyncio
-import unittest
 from unittest.mock import patch, AsyncMock
 from alembic.config import Config
 from alembic import command
@@ -9,8 +8,6 @@ import asyncio
 
 from main import app
 from app.api.auth.security import create_access_token
-from app.core.config import settings
-from app.utils.external_api import ExternalAPI
 
 
 @pytest_asyncio.fixture(name='client') #стандартное создание асинхронного клиента для теста

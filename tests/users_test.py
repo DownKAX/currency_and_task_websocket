@@ -22,7 +22,6 @@ async def alembic():
     yield
     await asyncio.to_thread(command.downgrade, alembic_config, 'base')
 
-
 @pytest.mark.asyncio
 async def test_login_correct(client):
     response = await client.post("/auth/login", data={"username": "user", "password": "user123456"})
@@ -69,9 +68,3 @@ async def test_register_with_long_password(client):
     response = await client.post("/auth/register", data={"username": "admin1","password": "adm" * 100,"confirm_password": "adm" * 100})
     assert response.status_code == 401
     assert response.json() == {"detail": 'Length must be between 8 and 64'}
-
-
-
-
-
-

@@ -20,7 +20,7 @@ git clone https://github.com/DownKAX/currency_and_task_websocket.git
 ```
   3. Создать и активировать виртуальную среду, загрузить зависимости
 ```bash
-python -m venv venv
+py -3.13 -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```

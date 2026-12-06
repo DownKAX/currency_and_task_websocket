@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Response, HTTPException, Request, Form
 from app.api.auth.dependencies import user_service, useragent_dep
 from app.api.auth.exceptions import TokenExpiredException
 from app.api.auth.models import Tokens, Session
-from app.api.auth.redis_repository import get_session
+from app.api.auth.redis_repository import get_session_token
 from app.api.models.user import UserRegistrationForm, User
 from app.api.auth.security import stamp_tokens, set_tokens, get_useragent, get_tokens, user_data_from_token, \
     check_session
@@ -48,7 +48,7 @@ async def check_token(response: Response, request: Request, user_agent: useragen
 async def update_tokens(response: Response, request: Request, user_agent: useragent_dep):
     print('UPDATING TOKENS')
     tokens = await get_tokens(request)
-    session_from_redis: Session = await get_session(tokens.refresh_token)
+    session_from_redis: Session = await get_session_token(tokens.refresh_token)
     if session_from_redis:
         await check_session(user_agent, session_from_redis)
         userdata = msgpack.unpackb(session_from_redis.userdata)

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from app.database.db import AsyncSessionMaker
+from app.database.db import get_session
 from app.repositories.user_repository import UserRepository, TaskRepository
 
 
@@ -29,7 +29,7 @@ class AbstractUnitOfWork(ABC):
 
 class UnitOfWork(AbstractUnitOfWork):
     def __init__(self):
-        self.session_factory = AsyncSessionMaker #наша созданная сессия, подключенная к бд, её вызов позволяет создавать отдельные сессии
+        self.session_factory = get_session() # наша созданная сессия, подключенная к бд, её вызов позволяет создавать отдельные сессии
 
     async def __aenter__(self):
         self.session = self.session_factory()
